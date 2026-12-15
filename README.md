@@ -1,75 +1,48 @@
-# Сборка проекта на Gulp 4
-Быстро настроить сборку вашего проекта на Gulp и писать код на:
-- HTML, PUG
-- CSS, SCSS, SASS, LESS, STYLUS
-- Java Script, Type Script, Coffee Script
+# Сборка статического сайта на Gulp 5
 
-## Функционал сборки
-- компиляция препроцессора PUG
-- минификация HTML
-- компиляция препроцессоров LESS, SASS, STYLUS
-- минификация CSS
-- автоматическое добавление префиксов CSS
-- транспиляция языков Type Script и Coffee Script
-- преобразования кода ECMAScript 2015 + в обратно совместимую версию JavaScript с помощью Babel
-- минификация JavaScript
-- объединение нескольких файлов JavaScript в один
-- сжатие изображений
-- отслеживание новых изображений, которые еще не были сжаты
-- отслеживание изменений в файлах и автоматический запуск повторной обработки
-- генерация sourcemaps
-- отображение размеров файлов в терминале
-- локальный сервер с автоматическим обновлением страницы при изменении файлов
+Шаблон компилирует исходники из `src/`, минифицирует HTML, CSS и JavaScript, оптимизирует изображения и собирает сайт в `dist/`. В режиме разработки BrowserSync поднимает локальный сервер, следит за изменениями и обновляет страницу после успешной пересборки.
 
-## Input
-|| HTML | Styles | Scripts | Images |
-|:---|:------:|:-----:|:----:|:-----:|
-| **Каталог** | src/ | src/styles/ | src/scripts/ | src/img/ |
-| **Расширение** | .html, .pug | .css, .sass, .scss, .less, .styl | .js, .ts, .coffee | .jpg, .png, .gif |
+## Быстрый старт
 
-## Output
-|| HTML | CSS | JavaScript | Images |
-|:---|:------:|:-----:|:----:|:-----:|
-| **Путь** | dist/ | dist/css/style.min.css | dist/js/main.min.js | dist/img/ |
+1. Установите Node.js 24 LTS (24.15 или новее в ветке 24) или Node.js 26 LTS. Также поддерживается ветка Node.js 22 с версии 22.22.3.
+2. Откройте терминал в папке проекта и выполните `npm ci`.
+3. Создайте `src/index.html` или `src/index.pug`. При необходимости добавьте стили, скрипты и изображения по таблице ниже.
+4. Выполните `npm run dev` и откройте локальный адрес из терминала. Обычно это `http://127.0.0.1:3000`. Чтобы остановить сервер, нажмите Ctrl+C.
+5. Для разовой сборки выполните `npm run build`. Готовый сайт можно опубликовать на статическом хостинге из папки `dist/`.
 
-## Зупуск:  
-1. Скачать все файлы проекта  
-2. В терминале перейти в каталог проекта  
-3. Выполнить команду: npm i (должен быть установлен node.js)  
-4. Создать каталоги и файлы
-5. Выполнить команду: gulp (запуск таска default)  
-6. Писать свой код и наслаждаться автоматической сборкой проекта. 
+| Исходники | Результат |
+| --- | --- |
+| `src/*.html`, `src/*.pug` | HTML-страницы в `dist/` |
+| `src/styles/` · CSS, SCSS, Sass, Less, Stylus | `dist/css/style.min.css` и карта исходников |
+| `src/scripts/` · JavaScript, TypeScript, CoffeeScript | `dist/js/main.min.js` и карта исходников |
+| `src/img/` · изображения и другие файлы | `dist/img/` с сохранением вложенных папок |
 
-## Используемые NPM пакеты
-[gulp](https://www.npmjs.com/package/gulp) Сборщик Gulp  
-[gulp-htmlmin](https://www.npmjs.com/package/gulp-htmlmin) Минификация HTML файлов  
-[gulp-pug](https://www.npmjs.com/package/gulp-pug) Pug препроцессор HTML кода  
-[gulp-less](https://www.npmjs.com/package/gulp-less) Компиляция Less файлов   
-[gulp-stylus](https://www.npmjs.com/package/gulp-stylus) Компиляция Styl файлов  
-[sass](https://www.npmjs.com/package/sass) Компилятор Sass  
-[gulp-sass](https://www.npmjs.com/package/gulp-sass) Компиляция Sass и Scss файлов  
-[gulp-uglify](https://www.npmjs.com/package/gulp-uglify) Сжатие и оптимизация Java Script кода  
-[gulp-coffee](https://www.npmjs.com/package/gulp-coffee) Преобразует Coffee Script в Java Script  
-[gulp-typescript](https://www.npmjs.com/package/gulp-typescript) Преобразует Type Script в Java Script  
-[typescript](https://www.npmjs.com/package/typescript) Язык Type Script  
-[gulp-babel](https://www.npmjs.com/package/gulp-babel) Преобразует Java Script в старый стандарт  
-[@babel/core](https://www.npmjs.com/package/@babel/core) Ядро Babel  
-[@babel/preset-env](https://www.npmjs.com/package/@babel/preset-env) Пресет для компиляции Babel  
-[gulp-clean-css](https://www.npmjs.com/package/gulp-clean-css) Минификация и оптимизация CSS файлов   
-[del](https://www.npmjs.com/package/del) Удаление каталогов и файлов  
-[gulp-sourcemaps](https://www.npmjs.com/package/gulp-sourcemaps) Карта строк кода для инструментов  разработчика   
-[gulp-autoprefixer](https://www.npmjs.com/package/gulp-autoprefixer) Автоматическое добавление префиксов в CSS   
-[gulp-imagemin](https://www.npmjs.com/package/gulp-imagemin) Сжатие изображений   
-[gulp-concat](https://www.npmjs.com/package/gulp-concat) Объединение нескольких файлов в один  
-[gulp-newer](https://www.npmjs.com/package/gulp-newer) Отслеживание только новых файлов  
-[gulp-rename](https://www.npmjs.com/package/gulp-rename) Переименовывает файлы    
-[gulp-size](https://www.npmjs.com/package/gulp-size) Отображение информации о размерах файлов в терминале  
-[browser-sync](https://browsersync.io/docs/gulp) Автоматическое обновление сайта при изменении файлов  
+Подключите нужные файлы в HTML. Изображения доступны по путям вроде `img/logo.png`.
 
-### Контакты
-[![YouTube](https://img.shields.io/badge/-YouTube-333?style=for-the-badge&logo=YouTube&logoColor=FF0000)](https://www.youtube.com/c/ITDoctor)
-[![Курсы на Udemy](https://img.shields.io/badge/-Udemy-333?style=for-the-badge&logo=Udemy&logoColor=fff)](https://www.udemy.com/user/useinov-ismail-asanovich/)
-[![Telegram](https://img.shields.io/badge/-Telegram-333?style=for-the-badge&logo=telegram&logoColor=27A0D9)](https://t.me/itdoctorstudio)
-[![Bot](https://img.shields.io/badge/-Bot-333?style=for-the-badge)](https://t.me/itdoctorNavigatorBot?start)
-[![VK](https://img.shields.io/badge/-VK-333?style=for-the-badge&logo=Vk&logoColor=27A0D9)](https://vk.com/itdoctorstudio)
-[![GitHub](https://img.shields.io/badge/-GitHub-333?style=for-the-badge&logo=GitHub&logoColor=fff)](https://github.com/morphIsmail)
+```html
+<link rel="stylesheet" href="css/style.min.css">
+<script defer src="js/main.min.js"></script>
+```
+
+- Для одной страницы выберите либо `index.html`, либо `index.pug`. Подключаемые шаблоны Pug можно хранить во вложенной папке или давать им имена с начальным `_`.
+- Стили и скрипты объединяются в порядке сортировки путей. Префиксы вроде `01-` задают порядок на одном уровне. Подключаемым файлам препроцессоров стилей давайте имена с начальным `_`, чтобы они попадали в CSS только через `@use` или `@import`.
+- JavaScript подключается как обычный браузерный скрипт. Исходники используют общую область видимости без модульных `import` и `export`. Babel преобразует TypeScript в JavaScript без проверки типов, а файлы `*.d.ts` пропускаются.
+- Babel и Autoprefixer используют настройку `browserslist` из `package.json`.
+- JPEG, PNG и GIF сжимаются при первом появлении и при обновлении исходника. Сборка оставляет исходный файл, если результат сжатия больше, и копирует другие форматы как есть. `npm run clean` очищает `dist/`, сохраняя кеш изображений в `dist/img/`.
+- Отдельную задачу можно запустить через `npx gulp html`, `npx gulp styles`, `npx gulp scripts` или `npx gulp img`.
+
+<a id="support"></a>
+
+## Поддержать автора
+
+Если эта сборка Gulp экономит вам время, вы можете поддержать меня добровольным переводом. Спасибо за поддержку!
+
+При переводе USDT выберите в кошельке ту же сеть, что и в строке с адресом.
+
+| Валюта | Сеть | Адрес для перевода |
+|---|---|---|
+| USDT | TON | `UQAPT3mmPg193faFVScymcMPNTx5CLhYv63y1b8TnhgLQe54` |
+| USDT | Tron (TRC-20) | `TRTkLwjxXET66bApx7ncnsBqMDtgvsR3Eh` |
+| USDT | Ethereum (ERC-20) | `0xbC3C33CeA120F0Cb181fB4700C88a79e8aAA8BD9` |
+| USDT | Solana | `AnySNuzgcweAEnkvpZTwrbJVh1h1xArejkpPotefeS9F` |
+| BTC | Bitcoin | `bc1qq4lfzz2ndj642l4q5rmcxx6cs6f8vkpfv3upcy` |

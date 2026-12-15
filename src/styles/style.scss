@@ -1,0 +1,87 @@
+$accent: #aa353d;
+$ink: #351f21;
+
+body {
+  display: grid;
+  min-height: 100vh;
+  margin: 0;
+  padding: 1rem;
+  box-sizing: border-box;
+  place-items: center;
+  background: #f9f1ef;
+  color: $ink;
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+.demo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  width: min(100%, 42rem);
+  overflow: hidden;
+  border: 1px solid #ead8d5;
+  border-radius: 1.25rem;
+  background: #fff;
+  box-shadow: 0 1.25rem 3rem #57252a14;
+
+  &__art {
+    display: grid;
+    place-items: center;
+    background: radial-gradient(circle, #fff4f1, #f3d9d4);
+
+    img {
+      display: block;
+      width: min(100%, 16rem);
+      height: auto;
+    }
+  }
+
+  &__content {
+    align-self: center;
+    padding: clamp(1.5rem, 5vw, 3rem);
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1.1;
+  }
+
+  p {
+    margin: 0.75rem 0 1.5rem;
+    color: #695254;
+  }
+
+  button {
+    padding: 0.65rem 1rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: $accent;
+    color: #fff;
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+
+    &:hover {
+      background: #83232b;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $accent;
+      outline-offset: 3px;
+    }
+  }
+
+  output {
+    display: block;
+    margin-top: 0.75rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (max-width: 34rem) {
+    grid-template-columns: 1fr;
+
+    &__art img {
+      width: 10rem;
+    }
+  }
+}
